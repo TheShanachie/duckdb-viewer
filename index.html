@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Universe Query Explorer</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Universe Query Explorer</h1>
+  <p class="subtitle">Read-only SQL access to <code>universe.duckdb</code>, running entirely in your browser via DuckDB-WASM.</p>
+
+  <div id="status" class="status loading">Loading database...</div>
+
+  <div id="schema" class="schema-list" style="display:none;"></div>
+
+  <textarea id="editor" placeholder="SELECT * FROM your_table LIMIT 10;">SELECT table_name FROM information_schema.tables WHERE table_schema='main';</textarea>
+
+  <div class="actions">
+    <button class="primary" onclick="runQuery()" id="run-btn" disabled>Run query (Ctrl+Enter)</button>
+    <span class="meta" id="query-meta"></span>
+  </div>
+
+  <div class="results-wrap" id="results-wrap" style="display:none;">
+    <table class="results" id="results"></table>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
